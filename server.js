@@ -1945,10 +1945,12 @@ const __dirname = path.dirname(__filename)
 // Serve built React frontend static files
 app.use(express.static(path.join(__dirname, 'dist')))
 
-// Catch-all route to support React Router (if applicable)
-app.get('*', (req, res) => {
+// Foolproof fallback for Express 5 (serves index.html for all non-API routes)
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api')) return next()
   res.sendFile(path.join(__dirname, 'dist', 'index.html'))
 })
+
 app.listen(
   PORT,
   () => {
@@ -1965,10 +1967,6 @@ app.listen(
 
     console.log(
       `http://localhost:${PORT}`
-    )
-
-    console.log(
-      `Ollama model: ${OLLAMA_MODEL}`
     )
 
     console.log(
