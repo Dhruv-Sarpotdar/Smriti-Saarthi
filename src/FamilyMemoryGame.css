@@ -1,0 +1,260 @@
+
+/* =========================================================
+   SMRITISAATHI — FAMILY QUIZ UI
+   UI ONLY — LOGIC UNCHANGED
+   ========================================================= */
+
+.family-memory-game {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 20px 22px 48px;
+  color: #29332F;
+  box-sizing: border-box;
+}
+
+.family-memory-game .game-topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.family-memory-game .game-topbar > span {
+  justify-self: center;
+  font-size: 19px;
+  font-weight: 850;
+}
+
+.family-memory-game .family-game-intro {
+  padding: 34px 22px 24px;
+  text-align: center;
+}
+
+.family-game-large-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  background: #E8F0E5;
+  font-size: 48px;
+}
+
+.family-game-intro h2 {
+  margin: 0;
+  color: #29332F;
+  font-size: clamp(27px, 5vw, 36px);
+}
+
+.family-game-intro p {
+  max-width: 520px;
+  margin: 10px auto 0;
+  color: #68736E;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.family-game-instructions {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+
+.family-game-instructions > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 17px;
+  border: 1px solid #E4E8E1;
+  border-radius: 18px;
+  background: #FFFFFF;
+}
+
+.family-game-instructions span {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F0F4EE;
+  color: #52634E;
+  font-weight: 850;
+}
+
+.family-game-instructions p {
+  margin: 0;
+  color: #4F5955;
+  font-size: 16px;
+}
+
+.family-memory-note {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  margin: 15px 0;
+  padding: 15px 17px;
+  border-radius: 18px;
+  background: #F7F5EC;
+  color: #676458;
+}
+
+.family-memory-note p {
+  margin: 1px 0 0;
+  line-height: 1.45;
+}
+
+/* Question */
+.family-game-person-card {
+  padding: 25px 20px 24px;
+  margin: 18px 0 17px;
+  border: 1px solid #E2E6DF;
+  border-radius: 27px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 28px rgba(41,51,47,.055);
+  text-align: center;
+}
+
+.family-game-person-card > p {
+  display: inline-block;
+  margin: 0 0 15px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #F0F4EE;
+  color: #60745B;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .8px;
+}
+
+.family-game-person-photo {
+  width: 118px;
+  height: 118px;
+  margin: 0 auto 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #E8F0E5;
+  border: 5px solid #F4F7F2;
+  font-size: 62px;
+}
+
+.family-game-person-card h2 {
+  margin: 0;
+  color: #29332F;
+  font-size: clamp(22px, 4vw, 29px);
+  line-height: 1.35;
+}
+
+.family-game-person-card > span {
+  display: block;
+  margin-top: 9px;
+  color: #7A847F;
+  font-size: 14px;
+}
+
+/* Results */
+.family-memory-game .quiz-result {
+  margin-top: 30px;
+  padding: 36px 23px;
+  border: 1px solid #E2E6DF;
+  border-radius: 28px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 28px rgba(41,51,47,.055);
+  text-align: center;
+}
+
+.family-memory-game .quiz-score {
+  color: #71856B;
+  font-size: 48px;
+  font-weight: 900;
+}
+
+.family-memory-game .quiz-message {
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: #F3F0F8;
+  color: #575064;
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .family-memory-game {
+    padding: 16px 15px 34px;
+  }
+
+  .family-game-person-card {
+    padding: 21px 15px;
+  }
+
+  .family-game-person-photo {
+    width: 105px;
+    height: 105px;
+    font-size: 55px;
+  }
+}
+
+
+/* =========================================================
+   FAMILY MEMBER PHOTO
+   ========================================================= */
+
+.family-game-person-photo {
+  overflow: hidden;
+}
+
+.family-game-person-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* Uploaded family photos must stay inside the quiz photo frame. */
+.family-memory-game .family-game-person-photo {
+  position: relative;
+  width: 118px !important;
+  height: 118px !important;
+  max-width: 118px !important;
+  max-height: 118px !important;
+  min-width: 118px !important;
+  min-height: 118px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  box-sizing: border-box;
+  flex: 0 0 118px;
+}
+
+.family-memory-game .family-game-person-photo img,
+.family-memory-game .family-game-person-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 50% !important;
+}
+
+@media (max-width: 600px) {
+  .family-memory-game .family-game-person-photo {
+    width: 105px !important;
+    height: 105px !important;
+    max-width: 105px !important;
+    max-height: 105px !important;
+    min-width: 105px !important;
+    min-height: 105px !important;
+    flex-basis: 105px;
+  }
+}

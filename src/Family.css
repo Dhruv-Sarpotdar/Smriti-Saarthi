@@ -1,0 +1,1675 @@
+
+/* =========================================================
+   SMRITISAATHI — FAMILY TREE UI
+   UI ONLY — NO LOGIC CHANGES
+   ========================================================= */
+
+.family-page {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: 24px 22px 48px;
+  color: #29332F;
+  box-sizing: border-box;
+}
+
+.family-page .back-button {
+  min-height: 46px;
+  padding: 9px 15px;
+  border: 1px solid #DCE3D8;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #52634E;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* Header */
+.family-header {
+  text-align: center;
+  padding: 24px 10px 20px;
+}
+
+.family-header-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: #E8F0E5;
+  font-size: 40px;
+}
+
+.family-header h2 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 38px);
+  color: #29332F;
+}
+
+.family-header p {
+  max-width: 520px;
+  margin: 9px auto 0;
+  color: #68736E;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Tree */
+.family-tree-card {
+  padding: 24px;
+  border: 1px solid #E2E6DF;
+  border-radius: 28px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 28px rgba(41,51,47,.055);
+  overflow-x: auto;
+}
+
+.family-tree-card > h3 {
+  margin: 0 0 22px;
+  color: #52634E;
+  font-size: 20px;
+}
+
+.family-tree {
+  min-width: 620px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 8px 10px 18px;
+}
+
+.family-tree-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.family-tree-member {
+  width: 150px;
+  min-height: 150px;
+  padding: 15px 10px;
+  border: 2px solid #DCE5D8;
+  border-radius: 22px;
+  background: #F9FBF8;
+  color: #29332F;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  font: inherit;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.family-tree-member:hover {
+  transform: translateY(-2px);
+  border-color: #A9BAA2;
+  background: #F1F6EF;
+}
+
+.family-tree-photo {
+  width: 66px;
+  height: 66px;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #E6EEE3;
+  font-size: 36px;
+}
+
+.family-tree-member strong {
+  font-size: 17px;
+}
+
+.family-tree-member span {
+  color: #68736E;
+  font-size: 13px;
+}
+
+.family-tree-connector {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  color: #8FA287;
+  font-size: 25px;
+}
+
+.family-tree-children {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+/* Family memory CTA */
+.family-game-card {
+  margin-top: 20px;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #DDD8E9;
+  border-radius: 24px;
+  background: #F3F0F8;
+}
+
+.family-game-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #E5DEEF;
+  font-size: 30px;
+}
+
+.family-game-card h3 {
+  margin: 0 0 5px;
+  color: #403A50;
+  font-size: 20px;
+}
+
+.family-game-card p {
+  margin: 0;
+  color: #686271;
+  line-height: 1.45;
+}
+
+.family-game-card .play-button {
+  min-width: 110px;
+  min-height: 52px;
+  border-radius: 16px;
+}
+
+/* Help */
+.family-help {
+  margin-top: 16px;
+  padding: 15px 17px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  border-radius: 18px;
+  background: #F7F5EC;
+  color: #676458;
+}
+
+.family-help span {
+  font-size: 22px;
+}
+
+.family-help p {
+  margin: 1px 0 0;
+  line-height: 1.45;
+}
+
+/* Member details */
+.family-person-hero {
+  margin: 22px 0 18px;
+  padding: 30px 20px;
+  border-radius: 28px;
+  background: #E8F0E5;
+  text-align: center;
+}
+
+.family-person-photo {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F8FBF6;
+  font-size: 52px;
+  border: 5px solid rgba(255,255,255,.75);
+}
+
+.family-person-label {
+  margin: 0 0 5px;
+  color: #71856B;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+}
+
+.family-person-hero h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.family-person-relation {
+  margin: 6px 0 0;
+  color: #60745B;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.family-info-card {
+  margin-top: 15px;
+  padding: 22px;
+  border: 1px solid #E2E6DF;
+  border-radius: 23px;
+  background: #FFFFFF;
+}
+
+.family-info-card h3 {
+  margin: 0 0 14px;
+  font-size: 19px;
+  color: #403A50;
+}
+
+.family-description {
+  margin: 0 0 17px;
+  color: #59635F;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.family-info-row {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #EDF0EB;
+}
+
+.family-info-row span {
+  color: #718078;
+}
+
+.family-info-row strong {
+  color: #29332F;
+}
+
+.family-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.family-tag {
+  padding: 10px 13px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.like-tag {
+  background: #F2EAF0;
+  color: #79566B;
+}
+
+.dislike-tag {
+  background: #F7ECEC;
+  color: #855454;
+}
+
+.family-memory-prompt {
+  margin: 16px 0;
+  padding: 17px;
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  border-radius: 20px;
+  background: #F3F0F8;
+  color: #575064;
+}
+
+.family-memory-prompt > span {
+  font-size: 26px;
+}
+
+.family-memory-prompt strong {
+  color: #403A50;
+}
+
+.family-memory-prompt p {
+  margin: 5px 0 0;
+  line-height: 1.45;
+}
+
+@media (max-width: 650px) {
+  .family-page {
+    padding: 17px 15px 34px;
+  }
+
+  .family-tree-card {
+    padding: 18px 12px;
+  }
+
+  .family-tree {
+    justify-content: flex-start;
+  }
+
+  .family-game-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .family-game-card .play-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .family-info-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+/* =========================================
+   FAMILY TREE - VISUAL USER ROOT
+   ========================================= */
+
+.family-tree-title {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+
+/* KAMLA JI / YOU */
+
+.family-tree-you {
+  width: 150px;
+  margin: 0 auto;
+  padding: 18px 16px 16px;
+
+  background: #e8f2e6;
+  border: 2px solid #6f9f73;
+  border-radius: 20px;
+
+  text-align: center;
+
+  box-shadow: 0 6px 18px rgba(70, 90, 70, 0.08);
+
+  position: relative;
+  z-index: 2;
+}
+
+
+.family-tree-you-avatar {
+  width: 64px;
+  height: 64px;
+
+  margin: 0 auto 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  border-radius: 50%;
+
+  font-size: 38px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+
+.family-tree-you-name {
+  font-size: 20px;
+  font-weight: 700;
+
+  color: #29332d;
+
+  margin-bottom: 5px;
+}
+
+
+.family-tree-you-label {
+  display: inline-block;
+
+  padding: 4px 12px;
+
+  border-radius: 999px;
+
+  background: #6f9f73;
+  color: white;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+
+/* CONNECTOR FROM KAMLA TO CHILDREN */
+
+.family-tree-main-connector {
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #6f9f73;
+
+  font-size: 28px;
+  font-weight: 600;
+
+  position: relative;
+}
+
+
+/* =========================================
+   EXISTING TREE
+   ========================================= */
+
+.family-tree {
+  display: flex;
+
+  justify-content: center;
+  align-items: flex-start;
+
+  gap: 55px;
+
+  position: relative;
+
+  padding-top: 5px;
+}
+
+
+/* Root member columns */
+
+.family-tree > .family-tree-branch {
+  width: 170px;
+
+  position: relative;
+}
+
+
+/* MEMBER CARD */
+
+.family-tree-member {
+  width: 100%;
+
+  min-height: 155px;
+
+  padding: 18px 12px;
+
+  border: 2px solid #dbe6d9;
+
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+
+.family-tree-member:hover {
+  transform: translateY(-3px);
+
+  border-color: #8bad8b;
+
+  box-shadow:
+    0 8px 20px rgba(70, 90, 70, 0.10);
+}
+
+
+.family-tree-member:active {
+  transform: scale(0.98);
+}
+
+
+/* PHOTO */
+
+.family-tree-photo {
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #edf4eb;
+
+  font-size: 40px;
+
+  margin-bottom: 6px;
+}
+
+
+/* NAME */
+
+.family-tree-member strong {
+  font-size: 18px;
+
+  color: #29332d;
+}
+
+
+/* RELATIONSHIP */
+
+.family-tree-member span {
+  font-size: 14px;
+
+  color: #718075;
+}
+
+
+/* =========================================
+   CHILD CONNECTORS
+   ========================================= */
+
+.family-tree-connector {
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #82a684;
+
+  font-size: 26px;
+
+  font-weight: 600;
+}
+
+
+/* CHILDREN */
+
+.family-tree-children {
+  display: flex;
+
+  justify-content: center;
+
+  width: 100%;
+}
+
+
+/* Child card */
+
+.family-tree-children .family-tree-branch {
+  width: 170px;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .family-tree {
+    gap: 16px;
+  }
+
+  .family-tree > .family-tree-branch {
+    width: 145px;
+  }
+
+  .family-tree-children .family-tree-branch {
+    width: 145px;
+  }
+
+  .family-tree-member {
+    min-height: 145px;
+    padding: 14px 8px;
+  }
+
+  .family-tree-photo {
+    width: 62px;
+    height: 62px;
+
+    font-size: 34px;
+  }
+
+  .family-tree-member strong {
+    font-size: 16px;
+  }
+
+  .family-tree-member span {
+    font-size: 13px;
+  }
+
+  .family-tree-you {
+    width: 140px;
+  }
+
+}
+/* ========================================
+   FAMILY TREE
+======================================== */
+
+.family-tree-card {
+  background: #ffffff;
+  border: 1px solid #e2e8df;
+  border-radius: 28px;
+  padding: 32px 24px;
+  margin-top: 24px;
+  box-shadow: 0 8px 30px rgba(50, 70, 50, 0.06);
+  overflow-x: auto;
+}
+
+.family-tree-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.family-tree-title span {
+  font-size: 24px;
+}
+
+.family-tree-title h3 {
+  margin: 0;
+  font-size: 24px;
+  color: #29352d;
+}
+
+.family-tree-subtitle {
+  text-align: center;
+  color: #758078;
+  margin: 8px 0 28px;
+}
+
+
+/* GENERATIONS */
+
+.family-tree-generation {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+  position: relative;
+  min-width: 280px;
+}
+
+
+/* PERSON CARD */
+
+.family-tree-member {
+  width: 150px;
+  min-height: 150px;
+
+  background: #ffffff;
+
+  border: 2px solid #dce6d9;
+  border-radius: 20px;
+
+  padding: 18px 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.family-tree-member:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(70, 90, 70, 0.12);
+  border-color: #9eb69b;
+}
+
+.family-tree-photo {
+  width: 64px;
+  height: 64px;
+
+  border-radius: 50%;
+
+  background: #edf3e9;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 38px;
+
+  margin-bottom: 10px;
+}
+
+.family-tree-member strong {
+  font-size: 17px;
+  color: #29352d;
+}
+
+.family-tree-member span {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #7a847d;
+}
+
+
+/* YOU */
+
+.family-tree-you {
+  background: #e7f2e5;
+  border: 3px solid #7da27a;
+
+  transform: scale(1.05);
+
+  box-shadow:
+    0 10px 28px rgba(91, 126, 88, 0.18);
+}
+
+.family-tree-you:hover {
+  transform: scale(1.07) translateY(-3px);
+}
+
+.family-tree-you .family-tree-photo {
+  background: #ffffff;
+}
+
+
+/* YOU LABEL */
+
+.family-tree-you-label {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 5px 14px;
+  margin-top: 8px;
+
+  border-radius: 999px;
+
+  background: #6f9f73;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+
+
+/* CONNECTORS */
+
+.family-tree-line {
+  text-align: center;
+
+  font-size: 30px;
+  line-height: 1;
+
+  color: #91a98d;
+
+  margin: 10px 0;
+}
+
+
+/* GRANDPARENTS */
+
+.family-tree-grandparents {
+  gap: 18px;
+}
+
+.family-tree-grandparents .family-tree-member {
+  transform: scale(0.9);
+}
+
+.family-tree-grandparents .family-tree-member:hover {
+  transform: scale(0.93) translateY(-3px);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .family-tree-card {
+    padding: 24px 14px;
+  }
+
+  .family-tree-generation {
+    gap: 12px;
+  }
+
+  .family-tree-member {
+    width: 125px;
+    min-height: 135px;
+  }
+
+  .family-tree-photo {
+    width: 54px;
+    height: 54px;
+    font-size: 32px;
+  }
+
+  .family-tree-member strong {
+    font-size: 15px;
+  }
+
+  .family-tree-member span {
+    font-size: 12px;
+  }
+
+}
+/* =========================================================
+   SMRITISAATHI — FAMILY MEMORY QUIZ
+   UI ONLY — GAME LOGIC UNCHANGED
+   ========================================================= */
+
+.family-memory-game {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 24px 22px 50px;
+  box-sizing: border-box;
+  color: #29332f;
+}
+
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+
+.family-memory-game .game-topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.family-memory-game .game-topbar .back-button {
+  justify-self: start;
+}
+
+.family-memory-game .game-topbar > span {
+  justify-self: center;
+
+  padding: 7px 14px;
+
+  border-radius: 999px;
+
+  background: #eef3eb;
+
+  color: #60745b;
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   PROGRESS BAR
+   ========================================================= */
+
+.family-memory-game .quiz-progress {
+  width: 100%;
+  height: 10px;
+
+  margin: 0 0 30px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #e7ece4;
+}
+
+.family-memory-game .quiz-progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #79a078;
+
+  transition: width 0.3s ease;
+}
+
+
+/* =========================================================
+   INTRO SCREEN
+   ========================================================= */
+
+.family-game-intro {
+  padding: 28px 20px 20px;
+
+  text-align: center;
+}
+
+.family-game-large-icon {
+  width: 92px;
+  height: 92px;
+
+  margin: 0 auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 30px;
+
+  background: #e7f0e4;
+
+  font-size: 48px;
+
+  box-shadow:
+    0 6px 18px rgba(60, 85, 60, 0.08);
+}
+
+.family-game-intro h2 {
+  margin: 0;
+
+  color: #29332f;
+
+  font-size: clamp(28px, 5vw, 36px);
+  line-height: 1.2;
+  font-weight: 850;
+}
+
+.family-game-intro p {
+  max-width: 530px;
+
+  margin: 12px auto 0;
+
+  color: #68736e;
+
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   INSTRUCTIONS
+   ========================================================= */
+
+.family-game-instructions {
+  display: grid;
+  gap: 11px;
+
+  margin: 14px 0 17px;
+}
+
+.family-game-instructions > div {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 15px 17px;
+
+  border: 1px solid #e3e8e0;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 4px 16px rgba(41, 51, 47, 0.035);
+}
+
+.family-game-instructions span {
+  width: 40px;
+  height: 40px;
+
+  flex: 0 0 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #edf3ea;
+
+  color: #60745b;
+
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.family-game-instructions p {
+  margin: 0;
+
+  color: #4f5955;
+
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   GENTLE REMINDER
+   ========================================================= */
+
+.family-memory-note {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  margin: 16px 0;
+
+  padding: 16px 18px;
+
+  border: 1px solid #ece7d7;
+
+  border-radius: 18px;
+
+  background: #faf7eb;
+
+  color: #676458;
+}
+
+.family-memory-note > span {
+  flex: 0 0 auto;
+
+  font-size: 21px;
+}
+
+.family-memory-note p {
+  margin: 1px 0 0;
+
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   PERSON / QUESTION CARD
+   ========================================================= */
+
+.family-game-person-card {
+  position: relative;
+
+  margin: 24px 0 18px;
+
+  padding: 30px 24px 27px;
+
+  border: 1px solid #dfe7dc;
+
+  border-radius: 28px;
+
+  background: #f1f6ee;
+
+  box-shadow:
+    0 10px 30px rgba(41, 51, 47, 0.055);
+
+  text-align: center;
+}
+
+
+/* Small category label */
+
+.family-game-person-card > p {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 0 19px;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  background: #ffffff;
+
+  color: #60745b;
+
+  font-size: 12px;
+  font-weight: 850;
+
+  letter-spacing: 0.8px;
+}
+
+
+/* Person photo */
+
+.family-game-person-photo {
+  width: 128px;
+  height: 128px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  border: 6px solid #e1ebdd;
+
+  font-size: 67px;
+
+  box-shadow:
+    0 7px 18px rgba(65, 85, 65, 0.08);
+}
+
+
+/* Question */
+
+.family-game-person-card h2 {
+  max-width: 580px;
+
+  margin: 0 auto;
+
+  color: #29332f;
+
+  font-size: clamp(24px, 4vw, 31px);
+
+  line-height: 1.3;
+
+  font-weight: 800;
+}
+
+
+/* Gentle text underneath */
+
+.family-game-person-card > span {
+  display: block;
+
+  margin-top: 12px;
+
+  color: #748078;
+
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   ANSWER OPTIONS
+   ========================================================= */
+
+.family-memory-game .quiz-options {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 18px;
+}
+
+.family-memory-game .quiz-option {
+  position: relative;
+
+  min-height: 68px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 12px 17px;
+
+  border: 2px solid #e0e6de;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  color: #35403b;
+
+  font-family: inherit;
+
+  font-size: 17px;
+
+  font-weight: 700;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.family-memory-game .quiz-option:hover {
+  border-color: #9db39a;
+
+  background: #f8faf7;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 15px rgba(50, 70, 50, 0.06);
+}
+
+.family-memory-game .quiz-option:active {
+  transform: scale(0.985);
+}
+
+
+/* Letter */
+
+.family-memory-game .option-letter {
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #edf3ea;
+
+  color: #60745b;
+
+  font-size: 15px;
+  font-weight: 850;
+}
+
+
+/* Answer text */
+
+.family-memory-game .option-text {
+  flex: 1;
+
+  min-width: 0;
+
+  line-height: 1.3;
+}
+
+
+/* Answer icon */
+
+.family-memory-game .answer-icon {
+  width: 30px;
+  height: 30px;
+
+  flex: 0 0 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 17px;
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   CORRECT / INCORRECT STATES
+   ========================================================= */
+
+.family-memory-game .quiz-option.correct {
+  border-color: #7d9e78;
+
+  background: #edf5eb;
+
+  color: #3f5b3e;
+}
+
+.family-memory-game .quiz-option.correct .option-letter {
+  background: #7d9e78;
+
+  color: #ffffff;
+}
+
+.family-memory-game .quiz-option.correct .answer-icon {
+  background: #7d9e78;
+
+  color: #ffffff;
+}
+
+
+.family-memory-game .quiz-option.incorrect {
+  border-color: #d99b93;
+
+  background: #fdf0ee;
+
+  color: #78504b;
+}
+
+.family-memory-game .quiz-option.incorrect .option-letter {
+  background: #d99b93;
+
+  color: #ffffff;
+}
+
+.family-memory-game .quiz-option.incorrect .answer-icon {
+  background: #d99b93;
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   FEEDBACK
+   ========================================================= */
+
+.family-memory-game .quiz-feedback {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  margin-top: 15px;
+
+  padding: 17px 18px;
+
+  border-radius: 18px;
+
+  font-size: 15px;
+
+  line-height: 1.45;
+}
+
+.family-memory-game .quiz-feedback strong {
+  font-size: 16px;
+}
+
+.family-memory-game .correct-feedback {
+  border: 1px solid #d5e5d1;
+
+  background: #edf6eb;
+
+  color: #4b6548;
+}
+
+.family-memory-game .incorrect-feedback {
+  border: 1px solid #ecd5d1;
+
+  background: #fdf1ef;
+
+  color: #76534e;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.family-memory-game .play-button {
+  min-height: 50px;
+
+  margin-top: 18px;
+
+  padding: 12px 24px;
+
+  border: none;
+
+  border-radius: 15px;
+
+  background: #729874;
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 16px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.family-memory-game .play-button:hover {
+  background: #648a67;
+
+  transform: translateY(-1px);
+}
+
+.family-memory-game .play-button:active {
+  transform: scale(0.98);
+}
+
+
+/* Next button */
+
+.family-memory-game .next-button {
+  width: 100%;
+
+  margin-top: 17px;
+
+  min-height: 54px;
+
+  font-size: 17px;
+}
+
+
+/* =========================================================
+   RESULTS
+   ========================================================= */
+
+.family-memory-game .quiz-result {
+  margin-top: 25px;
+
+  padding: 38px 24px;
+
+  border: 1px solid #e0e6dc;
+
+  border-radius: 28px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 10px 30px rgba(41, 51, 47, 0.055);
+
+  text-align: center;
+}
+
+.family-memory-game .quiz-result-icon {
+  width: 76px;
+  height: 76px;
+
+  margin: 0 auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 24px;
+
+  background: #edf4ea;
+
+  font-size: 37px;
+}
+
+.family-memory-game .quiz-result h2 {
+  margin: 0;
+
+  color: #29332f;
+
+  font-size: clamp(25px, 5vw, 32px);
+}
+
+.family-memory-game .quiz-score {
+  margin: 15px 0;
+
+  color: #729874;
+
+  font-size: 52px;
+
+  line-height: 1;
+
+  font-weight: 900;
+}
+
+.family-memory-game .quiz-result-text {
+  color: #69746f;
+
+  font-size: 17px;
+
+  line-height: 1.5;
+}
+
+.family-memory-game .quiz-message {
+  margin: 18px 0 0;
+
+  padding: 14px 16px;
+
+  border-radius: 17px;
+
+  background: #f4f1f8;
+
+  color: #575064;
+
+  font-size: 15px;
+
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   SECONDARY BUTTON
+   ========================================================= */
+
+.family-memory-game .secondary-button {
+  min-height: 48px;
+
+  margin-top: 10px;
+
+  padding: 11px 21px;
+
+  border: 1px solid #dfe5dc;
+
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  color: #59675a;
+
+  font-family: inherit;
+
+  font-size: 15px;
+
+  font-weight: 750;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .family-memory-game {
+    padding: 17px 15px 36px;
+  }
+
+  .family-memory-game .game-topbar {
+    margin-bottom: 12px;
+  }
+
+  .family-memory-game .game-topbar > span {
+    font-size: 13px;
+
+    padding: 6px 11px;
+  }
+
+  .family-game-intro {
+    padding: 24px 10px 18px;
+  }
+
+  .family-game-large-icon {
+    width: 82px;
+    height: 82px;
+
+    border-radius: 26px;
+
+    font-size: 43px;
+  }
+
+  .family-game-intro p {
+    font-size: 16px;
+  }
+
+  .family-game-person-card {
+    margin-top: 20px;
+
+    padding: 25px 15px 23px;
+
+    border-radius: 24px;
+  }
+
+  .family-game-person-photo {
+    width: 108px;
+    height: 108px;
+
+    font-size: 56px;
+
+    border-width: 5px;
+  }
+
+  .family-game-person-card h2 {
+    font-size: 24px;
+  }
+
+  .family-memory-game .quiz-options {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+  .family-memory-game .quiz-option {
+    min-height: 62px;
+
+    padding: 10px 14px;
+
+    font-size: 16px;
+  }
+
+  .family-memory-game .option-letter {
+    width: 36px;
+    height: 36px;
+
+    flex-basis: 36px;
+  }
+
+  .family-memory-game .quiz-result {
+    padding: 31px 18px;
+  }
+
+}
+
+/* =========================================================
+   FAMILY PHOTOS
+   ========================================================= */
+
+.family-tree-photo {
+  overflow: hidden;
+}
+
+.family-tree-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.family-person-photo {
+  overflow: hidden;
+}
+
+.family-person-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

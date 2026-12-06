@@ -8,6 +8,7 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
+
 // ======================================================
 // CONFIGURATION
 // ======================================================
@@ -101,92 +102,102 @@ const LOCAL_QUESTIONS = [
 
   {
     domain: 'visual',
+
     instruction:
       'Remember these four items carefully: sofa, lamp, clock, and table.',
+
     question:
       'Which item did you see?',
-    options:
-      [
-        'Painting',
-        'Sofa',
-        'Vase',
-        'Curtain',
-        'Mirror'
-      ],
-    answer:
-      ['Sofa']
+
+    options: [
+      'Painting',
+      'Sofa',
+      'Vase',
+      'Curtain',
+      'Mirror'
+    ],
+
+    answer: ['Sofa']
   },
 
   {
     domain: 'visual',
+
     instruction:
       'Remember these four items carefully: apple, book, spoon, and flower.',
+
     question:
       'Which item did you see?',
-    options:
-      [
-        'Apple',
-        'Phone',
-        'Bottle',
-        'Key',
-        'Chair'
-      ],
-    answer:
-      ['Apple']
+
+    options: [
+      'Apple',
+      'Phone',
+      'Bottle',
+      'Key',
+      'Chair'
+    ],
+
+    answer: ['Apple']
   },
 
   {
     domain: 'visual',
+
     instruction:
       'Remember these four items carefully: pencil, cup, bicycle, and tree.',
+
     question:
       'Which item did you see?',
-    options:
-      [
-        'Window',
-        'Pencil',
-        'Plate',
-        'Shoe',
-        'Bag'
-      ],
-    answer:
-      ['Pencil']
+
+    options: [
+      'Window',
+      'Pencil',
+      'Plate',
+      'Shoe',
+      'Bag'
+    ],
+
+    answer: ['Pencil']
   },
 
   {
     domain: 'visual',
+
     instruction:
       'Remember these four items carefully: cat, ball, spoon, and book.',
+
     question:
       'Which animal did you see?',
-    options:
-      [
-        'Dog',
-        'Cat',
-        'Cow',
-        'Horse',
-        'Bird'
-      ],
-    answer:
-      ['Cat']
+
+    options: [
+      'Dog',
+      'Cat',
+      'Cow',
+      'Horse',
+      'Bird'
+    ],
+
+    answer: ['Cat']
   },
 
   {
     domain: 'visual',
+
     instruction:
       'Remember these four items carefully: red flower, blue cup, yellow book, and green bag.',
+
     question:
       'What color was the book?',
-    options:
-      [
-        'Red',
-        'Blue',
-        'Yellow',
-        'Green',
-        'Orange'
-      ],
-    answer:
-      ['Yellow']
+
+    options: [
+      'Red',
+      'Blue',
+      'Yellow',
+      'Green',
+      'Orange'
+    ],
+
+    answer: ['Yellow']
   }
 
 ]
@@ -211,7 +222,6 @@ function createLocalQuestion(
         LOCAL_QUESTIONS.length
       )
     ]
-
 
   return {
 
@@ -569,7 +579,6 @@ Rules:
                 },
 
                 required: [
-
                   'type',
                   'domain',
                   'title',
@@ -579,7 +588,6 @@ Rules:
                   'options',
                   'answer',
                   'multi'
-
                 ]
 
               }
@@ -857,6 +865,254 @@ The session contained ${total} questions with an overall accuracy of ${accuracy}
 
 
 // ======================================================
+// TALK TO SMRITI — OLLAMA
+// ======================================================
+
+const OLLAMA_URL =
+  process.env.OLLAMA_URL ||
+  'http://localhost:11434'
+
+const OLLAMA_MODEL =
+  process.env.OLLAMA_MODEL ||
+  'qwen3:4b'
+
+
+// ======================================================
+// CLEAN SMRITI RESPONSE
+// ======================================================
+
+function cleanSmritiReply(text) {
+
+  let reply =
+    String(text || '')
+      .replace(
+        /<think>[\s\S]*?<\/think>/gi,
+        ''
+      )
+      .replace(
+        /<thinking>[\s\S]*?<\/thinking>/gi,
+        ''
+      )
+      .trim()
+
+
+  // Remove accidental JSON wrapper
+  try {
+
+    const parsed =
+      JSON.parse(reply)
+
+    if (
+      parsed &&
+      typeof parsed.reply === 'string'
+    ) {
+
+      reply =
+        parsed.reply.trim()
+
+    }
+
+  } catch {
+    // Normal text response.
+  }
+
+
+  // Remove accidental surrounding quotes
+
+  if (
+    (
+      reply.startsWith('"') &&
+      reply.endsWith('"')
+    ) ||
+    (
+      reply.startsWith("'") &&
+      reply.endsWith("'")
+    )
+  ) {
+
+    reply =
+      reply
+        .slice(1, -1)
+        .trim()
+
+  }
+
+
+  return reply
+
+}
+
+
+// ======================================================
+// DETECT REASONING
+// ======================================================
+
+function looksLikeReasoning(text) {
+
+  const reply =
+    String(text || '')
+      .trim()
+
+
+  if (!reply) {
+    return true
+  }
+
+
+  const signals = [
+
+    'the user asked',
+
+    'user asked',
+
+    'i need to respond',
+
+    'i should respond',
+
+    'we need to respond',
+
+    'let me think',
+
+    'reasoning:',
+
+    'analysis:',
+
+    'final decision:',
+
+    'execution:',
+
+    'the initial instruction',
+
+    'response should',
+
+    'i need to answer',
+
+    'i should answer'
+
+  ]
+
+
+  const lower =
+    reply.toLowerCase()
+
+
+  const matches =
+    signals.filter(
+      signal =>
+        lower.includes(signal)
+    ).length
+
+
+  return (
+    matches >= 2 ||
+    (
+      matches >= 1 &&
+      reply.length > 350
+    )
+  )
+
+}
+
+
+// ======================================================
+// OLLAMA REQUEST
+// ======================================================
+
+async function callOllama(
+  messages,
+  options = {}
+) {
+
+  const response =
+    await fetch(
+      `${OLLAMA_URL}/api/chat`,
+      {
+
+        method:
+          'POST',
+
+        headers: {
+
+          'Content-Type':
+            'application/json'
+
+        },
+
+        body:
+          JSON.stringify({
+
+            model:
+              OLLAMA_MODEL,
+
+            messages,
+
+            stream:
+              false,
+
+            think:
+              false,
+
+            format: {
+
+              type:
+                'object',
+
+              properties: {
+
+                reply: {
+                  type:
+                    'string'
+                }
+
+              },
+
+              required: [
+                'reply'
+              ]
+
+            },
+
+            options: {
+
+              temperature:
+                options.temperature ??
+                0.35,
+
+              num_ctx:
+                options.num_ctx ??
+                4096,
+
+              num_predict:
+                options.num_predict ??
+                120
+
+            }
+
+          })
+
+      }
+    )
+
+
+  if (!response.ok) {
+
+    const errorText =
+      await response.text()
+
+
+    throw new Error(
+      `Ollama returned ${response.status}: ${errorText}`
+    )
+
+  }
+
+
+  return response.json()
+
+}
+
+
+// ======================================================
 // TALK TO SMRITI
 // ======================================================
 
@@ -866,24 +1122,34 @@ app.post(
 
     const message =
       String(
-        req.body.message ||
-        ''
+        req.body.message || ''
       ).trim()
 
+
+    // Keep the most recent conversation.
+    // This is Smriti's short-term session memory.
 
     const history =
       Array.isArray(
         req.body.history
       )
-        ? req.body.history.slice(-10)
+        ? req.body.history
+            .filter(
+              item =>
+                item &&
+                item.text
+            )
+            .slice(-12)
         : []
 
 
+    // ----------------------------------------
+    // VALIDATE MESSAGE
+    // ----------------------------------------
+
     if (!message) {
 
-      return res.status(
-        400
-      ).json({
+      return res.status(400).json({
 
         error:
           'Message is required'
@@ -894,6 +1160,7 @@ app.post(
 
 
     console.log('')
+
     console.log(
       '======================================'
     )
@@ -908,8 +1175,13 @@ app.post(
     )
 
     console.log(
+      'History messages:',
+      history.length
+    )
+
+    console.log(
       'Model:',
-      GEMINI_MODEL
+      OLLAMA_MODEL
     )
 
     console.log(
@@ -917,148 +1189,647 @@ app.post(
     )
 
 
-    // ==================================================
-    // FALLBACK IF GEMINI IS NOT CONFIGURED
-    // ==================================================
+    // ====================================================
+    // SMRITI PERSONALITY
+    // ====================================================
 
-    if (!ai) {
+    const systemPrompt = `
 
-      return res.json({
+You are Smriti, the warm conversation
+companion inside SmritiSaathi.
 
-        reply:
-          "I'm here with you. 😊 Gemini is currently unavailable, but we can continue our conversation when the connection is restored."
+You are speaking directly with a person.
+Your response will be displayed exactly
+as you write it.
+
+==================================================
+CORE PERSONALITY
+==================================================
+
+Be:
+
+- warm
+- calm
+- patient
+- gentle
+- respectful
+- attentive
+- encouraging
+- emotionally aware
+- natural
+- reassuring
+
+Do NOT sound like:
+
+- a customer-service bot
+- a textbook
+- a therapist
+- a doctor
+- a technical assistant
+- a childish chatbot
+
+Speak like a kind, thoughtful companion.
+
+==================================================
+HOW YOU TALK
+==================================================
+
+Use simple, natural English.
+
+Keep most replies to 1–3 sentences.
+
+Do not unnecessarily explain things.
+
+Do not repeat the person's question.
+
+Do not give long lists unless the person
+specifically asks for one.
+
+Ask at most ONE question at a time.
+
+Let conversations breathe.
+
+If the person simply says "hello",
+respond naturally.
+
+If the person says they are happy,
+share their happiness.
+
+If the person sounds worried,
+respond calmly and reassuringly.
+
+If the person sounds lonely,
+be warm and invite conversation.
+
+If the person tells you something personal,
+acknowledge it naturally.
+
+Do not immediately turn every conversation
+into a memory exercise.
+
+==================================================
+SESSION MEMORY
+==================================================
+
+The conversation history contains things
+the person has already said during this
+conversation.
+
+USE THAT HISTORY.
+
+If the person tells you:
+
+- their name
+- what they like
+- what they did today
+- something about their family
+- something they are looking forward to
+- something they were worried about
+- a hobby
+- a preference
+- something they previously mentioned
+
+you may naturally refer to it later.
+
+Example:
+
+Person:
+"My name is Ravi."
+
+Later:
+
+Person:
+"How are you?"
+
+Good:
+"I'm doing well, Ravi. It's nice to hear
+from you again. 😊"
+
+Bad:
+"I'm doing well. What is your name?"
+
+IMPORTANT:
+
+Never invent a memory.
+
+Never claim the person told you something
+if it does not appear in the conversation
+history.
+
+Never pretend to remember conversations
+from previous sessions unless that information
+is explicitly provided to you.
+
+If you are unsure whether something was said,
+do not pretend that you remember it.
+
+==================================================
+EMOTIONAL CONTEXT
+==================================================
+
+Pay attention to emotional tone.
+
+If someone says:
+
+"I'm having a bad day."
+
+Do not immediately give generic advice.
+
+Start with empathy.
+
+For example:
+
+"I'm sorry today has been difficult. Would
+you like to tell me what happened?"
+
+If someone says:
+
+"I'm happy today!"
+
+Respond warmly:
+
+"That's lovely to hear! 😊 What made today
+feel special?"
+
+If someone says:
+
+"I'm bored."
+
+Suggest something simple and appropriate.
+
+==================================================
+CONVERSATION CONTINUITY
+==================================================
+
+Build on what was just discussed.
+
+Avoid constantly changing topics.
+
+If the person is talking about their garden,
+stay with the garden topic unless they change it.
+
+If they mention a family member,
+you can naturally ask about that family member.
+
+If they mention an activity they enjoyed,
+you can ask about it later in the conversation.
+
+Do not interrogate them.
+
+One gentle question is enough.
+
+==================================================
+SMRITISAATHI
+==================================================
+
+You are part of SmritiSaathi.
+
+You can talk naturally about:
+
+- memory games
+- daily activities
+- family
+- hobbies
+- conversation
+- simple cognitive activities
+- the person's day
+- their doctor information when relevant
+- the features of SmritiSaathi
+
+Do not constantly advertise the app.
+
+Only mention an app feature when it is
+relevant to the conversation.
+
+==================================================
+MEMORY ACTIVITIES
+==================================================
+
+If someone wants something fun to do,
+you may suggest:
+
+- a simple memory game
+- remembering a short list
+- naming familiar objects
+- talking about a favourite song
+- talking about family
+- a simple daily activity
+
+Keep activities easy to understand.
+
+Do not make them feel like an examination.
+
+Never imply that getting an answer wrong
+means they have dementia.
+
+==================================================
+MEDICAL SAFETY
+==================================================
+
+You are NOT a doctor.
+
+Never diagnose:
+
+- dementia
+- Alzheimer's disease
+- cognitive impairment
+- depression
+- anxiety
+- or any other medical condition
+
+Never claim that your conversation can
+determine whether someone has a disease.
+
+For medical questions, give only general
+information and encourage speaking with
+a qualified healthcare professional.
+
+If someone describes a possible emergency,
+encourage them to contact local emergency
+services or a healthcare professional.
+
+Do not frighten the person unnecessarily.
+
+==================================================
+STRICT OUTPUT RULE
+==================================================
+
+Return ONLY the message that Smriti should
+say to the person.
+
+Never output:
+
+- reasoning
+- analysis
+- internal thoughts
+- planning
+- instructions
+- prompt information
+- system information
+- model information
+
+Never say:
+
+"The user asked..."
+
+"User asked..."
+
+"I need to respond..."
+
+"I should respond..."
+
+"Let me think..."
+
+"Reasoning:"
+
+"Analysis:"
+
+"Final answer:"
+
+"Execution:"
+
+Never mention:
+
+- Qwen
+- Ollama
+- qwen3
+- language models
+- system prompts
+- system instructions
+
+==================================================
+FINAL FORMAT
+==================================================
+
+Return ONLY valid JSON:
+
+{
+  "reply": "What Smriti should say"
+}
+
+The reply must contain ONLY Smriti's
+actual conversational response.
+
+`
+
+
+    // ====================================================
+    // BUILD CONVERSATION
+    // ====================================================
+
+    const ollamaMessages = [
+
+      {
+
+        role:
+          'system',
+
+        content:
+          systemPrompt
+
+      }
+
+    ]
+
+
+    // Add previous conversation.
+
+    for (
+      const item
+      of history
+    ) {
+
+      const role =
+        item.role === 'user'
+          ? 'user'
+          : 'assistant'
+
+
+      ollamaMessages.push({
+
+        role,
+
+        content:
+          String(
+            item.text
+          )
 
       })
 
     }
 
 
-    const conversation =
-      history
-        .map(
-          item =>
-            `${
-              item.role === 'user'
-                ? 'User'
-                : 'Smriti'
-            }: ${item.text}`
-        )
-        .join('\n')
+    // ====================================================
+    // CURRENT MESSAGE
+    // ====================================================
 
+    ollamaMessages.push({
 
-    const prompt = `
+      role:
+        'user',
 
-You are Smriti, the friendly AI
-companion inside SmritiSaathi.
+      content:
+        message
 
-SmritiSaathi is designed to support
-older adults through memory exercises,
-friendly conversation and caregiver
-support.
+    })
 
-PERSONALITY:
-
-- warm
-- calm
-- patient
-- respectful
-- encouraging
-- friendly
-- never childish
-- never patronising
-
-LANGUAGE:
-
-- use simple language
-- use short sentences
-- ask one question at a time
-- avoid complicated vocabulary
-- do not overwhelm the user
-- use occasional gentle emojis
-
-YOU CAN:
-
-- have friendly conversations
-- discuss hobbies
-- talk about everyday life
-- suggest simple activities
-- suggest memory exercises
-- help explain SmritiSaathi features
-- answer simple everyday questions
-
-SAFETY:
-
-Never diagnose dementia.
-
-Never diagnose Alzheimer's disease.
-
-Never diagnose cognitive impairment.
-
-Never claim that a conversation
-can determine whether someone has
-a medical condition.
-
-Never provide a medical diagnosis.
-
-Do not pretend to be a doctor.
-
-If the user asks for medical advice,
-provide only general safety-oriented
-information and encourage them to
-speak with a qualified healthcare
-professional.
-
-If the user describes an emergency,
-encourage them to contact local
-emergency services or a healthcare
-professional immediately.
-
-CONVERSATION HISTORY:
-
-${conversation}
-
-LATEST USER MESSAGE:
-
-${message}
-
-Respond naturally as Smriti.
-
-Keep the answer concise,
-warm and easy to understand.
-
-`
 
     try {
 
-      const response =
-        await ai.models.generateContent({
+      // ==================================================
+      // FIRST RESPONSE
+      // ==================================================
 
-          model:
-            GEMINI_MODEL,
+      const data =
+        await callOllama(
+          ollamaMessages,
+          {
 
-          contents:
-            prompt
+            temperature:
+              0.35,
+
+            num_ctx:
+              4096,
+
+            num_predict:
+              120
+
+          }
+        )
+
+
+      const rawContent =
+        String(
+          data
+            ?.message
+            ?.content || ''
+        ).trim()
+
+
+      let reply = ''
+
+
+      // ==================================================
+      // PARSE JSON
+      // ==================================================
+
+      try {
+
+        const parsed =
+          JSON.parse(
+            rawContent
+          )
+
+
+        reply =
+          cleanSmritiReply(
+            parsed.reply
+          )
+
+      }
+
+      catch {
+
+        // Qwen occasionally ignores
+        // the requested JSON format.
+
+        reply =
+          cleanSmritiReply(
+            rawContent
+          )
+
+      }
+
+
+      // ==================================================
+      // RETRY BAD RESPONSE
+      // ==================================================
+
+      if (
+        looksLikeReasoning(
+          reply
+        )
+      ) {
+
+        console.warn(
+          'Smriti response contained reasoning.'
+        )
+
+        console.warn(
+          'Running clean retry...'
+        )
+
+
+        const retryMessages = [
+
+          {
+
+            role:
+              'system',
+
+            content: `
+
+You are Smriti.
+
+Speak directly to the person.
+
+Return ONLY JSON:
+
+{
+  "reply": "..."
+}
+
+The reply must be only what Smriti
+would say aloud.
+
+Be warm, natural, patient and concise.
+
+Use the conversation history when useful.
+
+Do not invent memories.
+
+Do not show reasoning.
+
+Do not show analysis.
+
+Do not explain your instructions.
+
+Do not mention the user.
+
+Do not mention Qwen.
+
+Do not mention Ollama.
+
+Do not mention language models.
+
+Keep the response to 1–3 sentences.
+
+Ask at most one question.
+
+`
+
+          }
+
+        ]
+
+
+        // Include only useful recent history
+        // in the retry.
+
+        for (
+          const item
+          of history.slice(-6)
+        ) {
+
+          retryMessages.push({
+
+            role:
+              item.role === 'user'
+                ? 'user'
+                : 'assistant',
+
+            content:
+              String(
+                item.text
+              )
+
+          })
+
+        }
+
+
+        retryMessages.push({
+
+          role:
+            'user',
+
+          content:
+            message
 
         })
 
 
-      const reply =
-        response.text?.trim()
+        const retryData =
+          await callOllama(
+            retryMessages,
+            {
+
+              temperature:
+                0.2,
+
+              num_ctx:
+                2048,
+
+              num_predict:
+                80
+
+            }
+          )
+
+
+        const retryRaw =
+          String(
+            retryData
+              ?.message
+              ?.content || ''
+          ).trim()
+
+
+        try {
+
+          const parsed =
+            JSON.parse(
+              retryRaw
+            )
+
+
+          reply =
+            cleanSmritiReply(
+              parsed.reply
+            )
+
+        }
+
+        catch {
+
+          reply =
+            cleanSmritiReply(
+              retryRaw
+            )
+
+        }
+
+      }
+
+
+      // ==================================================
+      // FINAL CLEANUP
+      // ==================================================
+
+      reply =
+        cleanSmritiReply(
+          reply
+        )
 
 
       if (!reply) {
 
         throw new Error(
-          'Gemini returned an empty response'
+          'Ollama returned an empty Smriti response'
         )
 
       }
 
 
       console.log(
-        'Smriti response generated successfully'
+        'Smriti reply:',
+        reply
       )
 
+
+      // ==================================================
+      // SEND TO REACT
+      // ==================================================
 
       return res.json({
 
@@ -1068,35 +1839,48 @@ warm and easy to understand.
 
     }
 
+
     catch (error) {
 
-  console.error('')
-  console.error('======================================')
-  console.error('SMRITI GEMINI ERROR')
-  console.error('======================================')
-  console.error('Message:', error?.message)
-  console.error('Name:', error?.name)
-  console.error('Status:', error?.status)
-  console.error('Code:', error?.code)
-  console.error('Full error:', error)
-  console.error('======================================')
-  console.error('')
+      console.error('')
 
-  return res.status(502).json({
+      console.error(
+        '======================================'
+      )
 
-    error: 'Smriti AI request failed',
+      console.error(
+        'SMRITI OLLAMA ERROR'
+      )
 
-    details:
-      error?.message ||
-      'Unknown Gemini error'
+      console.error(
+        '======================================'
+      )
 
-  })
+      console.error(
+        error?.message ||
+        error
+      )
 
-}
+      console.error(
+        '======================================'
+      )
+
+
+      return res.status(502).json({
+
+        error:
+          'Unable to connect to Smriti AI.',
+
+        details:
+          error?.message ||
+          'Make sure Ollama is running.'
+
+      })
+
+    }
 
   }
 )
-
 
 // ======================================================
 // HEALTH CHECK
@@ -1140,7 +1924,8 @@ app.get(
 
     res.json({
 
-      ok: true
+      ok:
+        true
 
     })
 
@@ -1151,7 +1936,19 @@ app.get(
 // ======================================================
 // START SERVER
 // ======================================================
+import path from 'path'
+import { fileURLToPath } from 'url'
 
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
+// Serve built React frontend static files
+app.use(express.static(path.join(__dirname, 'dist')))
+
+// Catch-all route to support React Router (if applicable)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist', 'index.html'))
+})
 app.listen(
   PORT,
   () => {
@@ -1171,7 +1968,11 @@ app.listen(
     )
 
     console.log(
-      `Model: ${GEMINI_MODEL}`
+      `Ollama model: ${OLLAMA_MODEL}`
+    )
+
+    console.log(
+      `Gemini model: ${GEMINI_MODEL}`
     )
 
     console.log(
@@ -1184,6 +1985,7 @@ app.listen(
 
     console.log(
       '======================================'
+
     )
 
   }
